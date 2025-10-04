@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI VidyaSetu Practice Set - PDF Generator</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: #1a2a6c;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .controls {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .btn {
+            background: #1a2a6c;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 0 10px;
+        }
+        
+        .btn:hover {
+            background: #b21f1f;
+            transform: translateY(-2px);
+        }
+        
+        .btn-pdf {
+            background: #dc3545;
+        }
+        
+        .btn-pdf:hover {
+            background: #c82333;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            page-break-inside: avoid;
+        }
+        
+        .section-title {
+            color: #1a2a6c;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #fdbb2d;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            border-left: 5px solid #1a2a6c;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        
+        .question h3 {
+            color: #1a2a6c;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .options {
+            margin: 15px 0;
+        }
+        
+        .option {
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .option input {
+            margin-right: 10px;
+        }
+        
+        .code-box {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .hint {
+            background: #e7f3ff;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            border-left: 3px solid #1a2a6c;
+            font-style: italic;
+        }
+        
+        .example {
+            background: #fff3cd;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            border-left: 3px solid #ffc107;
+        }
+        
+        .goal {
+            background: #d4edda;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            border-left: 3px solid #28a745;
+        }
+        
+        .page-break {
+            page-break-before: always;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .controls {
+                display: none;
+            }
+            
+            header {
+                background: #1a2a6c !important;
+                color: white !important;
+                -webkit-print-color-adjust: exact;
+            }
+            
+            .section-title {
+                color: #1a2a6c !important;
+                -webkit-print-color-adjust: exact;
+            }
+            
+            .question {
+                background: #f8f9fa !important;
+                -webkit-print-color-adjust: exact;
+            }
+            
+            .code-box {
+                background: #2d2d2d !important;
+                color: #f8f8f2 !important;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #1a2a6c;
+            color: white;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="pdf-content">
+        <header>
+            <h1>🧩 AI VidyaSetu 1.0</h1>
+            <p class="subtitle">Hackathon Practice Set - Complete Question Bank</p>
+        </header>
+        
+        <div class="controls">
+            <button class="btn" onclick="window.print()">Print Questions</button>
+            <button class="btn btn-pdf" id="generate-pdf">Download as PDF</button>
+        </div>
+        
+        <div class="content">
+            <!-- Section A -->
+            <div class="section">
+                <h2 class="section-title">Section A - Logic-Based Questions (Preliminary Round)</h2>
+                
+                <div class="question">
+                    <h3>1. What comes next in this series? 4, 8, 16, 32, ___</h3>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q1" id="q1a">
+                            <label for="q1a">48</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q1" id="q1b">
+                            <label for="q1b">64</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q1" id="q1c">
+                            <label for="q1c">128</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q1" id="q1d">
+                            <label for="q1d">96</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>2. If A = 1, B = 2, …, Z = 26, find the value of "CODE"</h3>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q2" id="q2a">
+                            <label for="q2a">30</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q2" id="q2b">
+                            <label for="q2b">35</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q2" id="q2c">
+                            <label for="q2c">40</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q2" id="q2d">
+                            <label for="q2d">45</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>3. A car travels 60 km in 2 hours. What is its speed?</h3>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q3" id="q3a">
+                            <label for="q3a">20 km/h</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q3" id="q3b">
+                            <label for="q3b">30 km/h</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q3" id="q3c">
+                            <label for="q3c">40 km/h</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q3" id="q3d">
+                            <label for="q3d">50 km/h</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>4. A clock shows 4:15. What is the angle between the hour and minute hands?</h3>
+                </div>
+                
+                <div class="question">
+                    <h3>5. If 3 pens cost ₹18, how many pens can you buy for ₹60?</h3>
+                </div>
+                
+                <div class="question">
+                    <h3>6. Find the missing number: 2, 5, 10, 17, ___</h3>
+                </div>
+                
+                <div class="question">
+                    <h3>7. Which data structure follows the LIFO principle?</h3>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q7" id="q7a">
+                            <label for="q7a">Queue</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q7" id="q7b">
+                            <label for="q7b">Stack</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q7" id="q7c">
+                            <label for="q7c">List</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q7" id="q7d">
+                            <label for="q7d">Array</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>8. Which of these is not a programming language?</h3>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q8" id="q8a">
+                            <label for="q8a">Python</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q8" id="q8b">
+                            <label for="q8b">Scratch</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q8" id="q8c">
+                            <label for="q8c">HTML</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q8" id="q8d">
+                            <label for="q8d">Linux</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>9. If "AI" = 10 and "ML" = 25, what is "DL"?</h3>
+                </div>
+                
+                <div class="question">
+                    <h3>10. In a coding test, 70% of students passed. If there were 200 students, how many failed?</h3>
+                </div>
+            </div>
+            
+            <!-- Section B -->
+            <div class="section page-break">
+                <h2 class="section-title">Section B - Code-Based Output Prediction</h2>
+                
+                <div class="question">
+                    <h3>1. What is the output of this code?</h3>
+                    <div class="code-box">
+x = 2
+y = 3
+x = x * y + 1
+print(x)
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>2. What is the output of this code?</h3>
+                    <div class="code-box">
+for i in range(3):
+    print(i, end=' ')
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>3. What is the output of this code?</h3>
+                    <div class="code-box">
+a = 10
+b = 5
+a, b = b, a
+print(a - b)
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>4. What is the output of this code?</h3>
+                    <div class="code-box">
+for i in range(1, 6):
+    if i % 2 == 0:
+        print(i)
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>5. What is the output of this code?</h3>
+                    <div class="code-box">
+num = 123
+sum = 0
+for i in str(num):
+    sum += int(i)
+print(sum)
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>6. What is the output of this code?</h3>
+                    <div class="code-box">
+fruits = ["apple", "banana", "mango"]
+print(fruits[-1])
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>7. What is the output of this code?</h3>
+                    <div class="code-box">
+for i in range(3):
+    for j in range(i + 1):
+        print('*', end='')
+    print()
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>8. What is the output of this code?</h3>
+                    <div class="code-box">
+def greet(name="Tanmay"):
+    print("Hello", name)
+greet()
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>9. What is the output of this code?</h3>
+                    <div class="code-box">
+n = 3
+while n > 0:
+    print(n)
+    n -= 1
+print("Done")
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>10. What is the output of this code?</h3>
+                    <div class="code-box">
+nums = [2, 4, 6]
+nums.append(8)
+nums.remove(4)
+print(nums)
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section C -->
+            <div class="section page-break">
+                <h2 class="section-title">Section C - Code-Writing Practice (Regional + Advanced Level)</h2>
+                
+                <div class="question">
+                    <h3>1. Check Even or Odd Number</h3>
+                    <div class="goal">
+                        <strong>Goal:</strong> Ask user for a number and print if it's even or odd.
+                    </div>
+                    <div class="example">
+                        <strong>Example:</strong> Input → 7, Output → Odd
+                    </div>
+                    <div class="hint">
+                        <strong>Hint:</strong> Use if n % 2 == 0:
+                    </div>
+                    <div class="code-box">
+# Write your code here
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>2. Print numbers from 1 to 10</h3>
+                    <div class="goal">
+                        <strong>Goal:</strong> Use a loop to print numbers 1 through 10.
+                    </div>
+                    <div class="example">
+                        <strong>Output:</strong> 1 2 3 4 5 6 7 8 9 10
+                    </div>
+                    <div class="hint">
+                        <strong>Hint:</strong> Use for i in range(1, 11):
+                    </div>
+                    <div class="code-box">
+# Write your code here
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>3. Find Factorial of a Number</h3>
+                    <div class="goal">
+                        <strong>Goal:</strong> Multiply all numbers from 1 to n.
+                    </div>
+                    <div class="example">
+                        <strong>Example:</strong> Input → 5, Output → 120
+                    </div>
+                    <div class="hint">
+                        <strong>Hint:</strong> Loop from 1 to n and multiply, or use recursion.
+                    </div>
+                    <div class="code-box">
+# Write your code here
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>4. Print Fibonacci Series up to n terms</h3>
+                    <div class="goal">
+                        <strong>Goal:</strong> Generate Fibonacci sequence.
+                    </div>
+                    <div class="example">
+                        <strong>Example:</strong> Input → 7, Output → 0 1 1 2 3 5 8
+                    </div>
+                    <div class="hint">
+                        <strong>Hint:</strong> Start with a=0, b=1, then keep adding.
+                    </div>
+                    <div class="code-box">
+# Write your code here
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>5. Check if String is Palindrome</h3>
+                    <div class="goal">
+                        <strong>Goal:</strong> Check if a word reads same backward.
+                    </div>
+                    <div class="example">
+                        <strong>Example:</strong> Input → madam, Output → Palindrome
+                    </div>
+                    <div class="hint">
+                        <strong>Hint:</strong> Compare string with [::-1].
+                    </div>
+                    <div class="code-box">
+# Write your code here
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>6. Find Sum of Digits</h3>
+                    <div class="example">
+                        <strong>Example:</strong> Input → 1234, Output → 10
+                    </div>
+                    <div class="hint">
+                        <strong>Hint:</strong> Convert to string or use while loop with n % 10.
+                    </div>
+                    <div class="code-box">
+# Write your code here
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>7. Check if a Number is Prime</h3>
+                    <div class="example">
+                        <strong>Example:</strong> Input → 7, Output → Prime
+                    </div>
+                    <div class="hint">
+                        <strong>Hint:</strong> Divide n by 2…√n; if any divides → not prime.
+                    </div>
+                    <div class="code-box">
+# Write your code here
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>8. Reverse a List</h3>
+                    <div class="example">
+                        <strong>Example:</strong> Input → [1,2,3,4], Output → [4,3,2,1]
+                    </div>
+                    <div class="hint">
+                        <strong>Hint:</strong> Use slicing [::-1] or loop.
+                    </div>
+                    <div class="code-box">
+# Write your code here
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>9. Count Vowels in a String</h3>
+                    <div class="example">
+                        <strong>Example:</strong> Input → "AI VidyaSetu", Output → 5
+                    </div>
+                    <div class="hint">
+                        <strong>Hint:</strong> Loop each char; if in "aeiouAEIOU", count ++.
+                    </div>
+                    <div class="code-box">
+# Write your code here
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>10. Print Pattern</h3>
+                    <div class="code-box">
+*
+**
+***
+****
+                    </div>
+                    <div class="hint">
+                        <strong>Hint:</strong> Nested loops; outer for rows, inner for stars.
+                    </div>
+                    <div class="code-box">
+# Write your code here
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Advanced Programs -->
+            <div class="section page-break">
+                <h2 class="section-title">Advanced Programs (1-20)</h2>
+                
+                <div class="question">
+                    <h3>1. Check Armstrong Number</h3>
+                    <div class="goal">
+                        <strong>Goal:</strong> Check if number is Armstrong (e.g., 153 = 1³ + 5³ + 3³).
+                    </div>
+                    <div class="example">
+                        <strong>Example:</strong> Input → 153, Output → Armstrong
+                    </div>
+                    <div class="hint">
+                        <strong>Hint:</strong> Extract digits, cube them, sum == original.
+                    </div>
+                    <div class="code-box">
+# Write your code here
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>2. Find GCD (Greatest Common Divisor)</h3>
+                    <div class="goal">
+                        <strong>Goal:</strong> Find greatest number that divides both.
+                    </div>
+                    <div class="example">
+                        <strong>Example:</strong> Input → 12 18, Output → 6
+                    </div>
+                    <div class="hint">
+                        <strong>Hint:</strong> Use Euclid's algorithm → while b ≠ 0: a, b = b, a % b.
+                    </div>
+                    <div class="code-box">
+# Write your code here
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>3. Count Words in a Sentence</h3>
+                    <div class="example">
+                        <strong>Example:</strong> Input → "AI bridges learning and innovation", Output → 5 words
+                    </div>
+                    <div class="hint">
+                        <strong>Hint:</strong> len(sentence.split()).
+                    </div>
+                    <div class="code-box">
+# Write your code here
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>4. Find Second Largest Number</h3>
+                    <div class="example">
+                        <strong>Example:</strong> Input → [12, 5, 8, 19, 7], Output → 12
+                    </div>
+                    <div class="hint">
+                        <strong>Hint:</strong> Sort list or track max & second max manually.
+                    </div>
+                    <div class="code-box">
+# Write your code here
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>5. Character Frequency</h3>
+                    <div class="example">
+                        <strong>Example:</strong> Input → "hello", Output → {'h':1,'e':1,'l':2,'o':1}
+                    </div>
+                    <div class="hint">
+                        <strong>Hint:</strong> Use dictionary and loop through chars.
+                    </div>
+                    <div class="code-box">
+# Write your code here
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>6. Print All Prime Numbers (1–50)</h3>
+                    <div class="example">
+                        <strong>Output:</strong> 2 3 5 7 11 13 17 … 47
+                    </div>
+                    <div class="hint">
+                        <strong>Hint:</strong> Loop 1–50; check prime logic inside.
+                    </div>
+                    <div class="code-box">
+# Write your code here
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>7. Remove Duplicates from List</h3>
+                    <div class="example">
+                        <strong>Example:</strong> Input → [1,2,2,3,4,4,5], Output → [1,2,3,4,5]
+                    </div>
+                    <div class="hint">
+                        <strong>Hint:</strong> Use empty list; append only if not present.
+                    </div>
+                    <div class="code-box">
+# Write your code here
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>8. Find Largest Palindrome Word</h3>
+                    <div class="example">
+                        <strong>Example:</strong> Input → "madam teaches level civic students", Output → "madam" or "level" (longest)
+                    </div>
+                    <div class="hint">
+                        <strong>Hint:</strong> Split words; test each == [::-1].
+                    </div>
+                    <div class="code-box">
+# Write your code here
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>9. Factorial Using Recursion</h3>
+                    <div class="example">
+                        <strong>Example:</strong> Input → 5, Output → 120
+                    </div>
+                    <div class="hint">
+                        <strong>Hint:</strong> def fact(n): return 1 if n==0 else n*fact(n-1)
+                    </div>
+                    <div class="code-box">
+# Write your code here
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>10. Sum of Even Numbers in a List</h3>
+                    <div class="example">
+                        <strong>Example:</strong> Input → [3, 6, 8, 5, 10], Output → 24
+                    </div>
+                    <div class="hint">
+                        <strong>Hint:</strong> Loop through; if even, add to sum.
+                    </div>
+                    <div class="code-box">
+# Write your code here
+                    </div>
+                </div>
+            </div>
+            
+            <footer>
+                <p>AI VidyaSetu 1.0 - Hackathon Practice Set | Good Luck! 🚀</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('generate-pdf').addEventListener('click', function() {
+            const element = document.getElementById('pdf-content');
+            
+            // PDF options
+            const options = {
+                margin: [10, 10, 10, 10],
+                filename: 'AI_VidyaSetu_Practice_Set.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+            
+            // Generate PDF
+            html2pdf().set(options).from(element).save();
+        });
+        
+        // Add page breaks for better PDF formatting
+        window.onload = function() {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach((section, index) => {
+                if (index > 0 && index % 2 === 0) {
+                    section.classList.add('page-break');
+                }
+            });
+        };
+    </script>
+</body>
+</html>
